@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Chickens: Galactic Omelette</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Space Chickens: Galactic Omelette</title>
+        <link rel="stylesheet" href="style.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+            rel="stylesheet">
+    </head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <div id="main-menu" class="menu-screen">
+                <h1 class="game-title">SPACE CHICKENS</h1>
+                <h2 class="game-subtitle">GALACTIC OMELETTE</h2>
+                <div class="menu-buttons">
+                    <button id="start-1p-btn" class="menu-btn">1 PLAYER</button>
+                    <button id="start-2p-btn" class="menu-btn">2 PLAYERS</button>
+                    <button id="start-3p-btn" class="menu-btn">3 PLAYERS</button>
+                </div>
+                <div class="controls-info">
+                    <div class="control-column">
+                        <h3>P1</h3>
+                        <p>WASD to Move</p>
+                        <p>SPACE to Shoot</p>
+                    </div>
+                    <div class="control-column">
+                        <h3>P2</h3>
+                        <p>ARROWS to Move</p>
+                        <p>ENTER to Shoot</p>
+                    </div>
+                    <div class="control-column">
+                        <h3>P3</h3>
+                        <p>MOUSE to Move</p>
+                        <p>CLICK to Shoot</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pause-menu" class="menu-screen hidden">
+                <h2 class="game-title">PAUSED</h2>
+                <button id="resume-btn" class="menu-btn">RESUME</button>
+            </div>
+            <div id="hud" class="hidden">
+                <div class="hud-item p1-stats">
+                    <div>P1 SCORE: <span id="score-p1">0</span></div>
+                    <div class="lives">❤️❤️❤️ <span id="lives-p1"></span></div>
+                </div>
+                <div class="hud-item wave-display">
+                    <div>WAVE</div>
+                    <div id="wave" class="wave-number">1</div>
+                </div>
+                <div class="hud-item p2-stats hidden" id="p2-stats-container">
+                    <div>P2 SCORE: <span id="score-p2">0</span></div>
+                    <div class="lives">❤️❤️❤️ <span id="lives-p2"></span></div>
+                </div>
+                <div class="hud-item p3-stats hidden" id="p3-stats-container">
+                    <div>P3 SCORE: <span id="score-p3">0</span></div>
+                    <div class="lives">❤️❤️❤️ <span id="lives-p3"></span></div>
+                </div>
+                <div class="options">
+                    <label class="toggle-container">
+                        <input type="checkbox" id="autofire-toggle">
+                        <span class="toggle-label">Auto-Fire</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="menu-screen hidden">
+                <h2 id="game-over-title">MISSION FAILED</h2>
+                <div class="stats-container">
+                    <p>FINAL SCORE: <span id="final-score" class="highlight">0</span></p>
+                    <p>WAVES SURVIVED: <span id="final-wave" class="highlight">0</span></p>
+                </div>
+                <button id="restart-btn" class="menu-btn">TRY AGAIN</button>
+            </div>
+
+            <div id="victory-screen" class="menu-screen hidden">
+                <h1 class="game-title" style="color: #00ff00; text-shadow: 0 0 20px #00ff00;">VICTORY!</h1>
+                <h2 class="game-subtitle">THE GALAXY IS SAFE</h2>
+                <p style="font-size: 1.5rem; margin-bottom: 2rem;">You have defeated the Omega Chicken!</p>
+                <div class="stats-container">
+                    <p>FINAL SCORE: <span id="victory-score" class="highlight">0</span></p>
+                </div>
+                <button id="victory-restart-btn" class="menu-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+
+</html>
